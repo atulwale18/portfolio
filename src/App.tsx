@@ -3,8 +3,8 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Roadmap from './components/Roadmap';
 import Skills from './components/Skills';
+import Resume from './components/Resume';
 import Projects from './components/Projects';
-import GitHubStats from './components/GitHubStats';
 import Achievements from './components/Achievements';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
@@ -17,8 +17,8 @@ function App() {
       <About />
       <Roadmap />
       <Skills />
+      <Resume />
       <Projects />
-      <GitHubStats />
       <Achievements />
       <Experience />
       <Contact />

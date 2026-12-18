@@ -1,11 +1,22 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from 'react-icons/fa';
 import { DiLinux, DiAws, DiGit, DiDocker, DiPython, DiJenkins } from 'react-icons/di';
 import { SiKubernetes, SiTerraform, SiAnsible, SiGnubash } from 'react-icons/si';
 import profileImg from '../assets/profile.jpg';
 
+const roles = ["DevOps Engineer", "Cloud Architect", "Site Reliability Engineer", "Platform Engineer"];
+
 const Hero: React.FC = () => {
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-6 pt-20">
       
@@ -43,9 +54,23 @@ const Hero: React.FC = () => {
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
               Atul Wale
             </h1>
-            <h3 className="text-2xl md:text-3xl text-portfolio-text-muted font-semibold">
-              Aspiring DevOps Engineer
+            <h3 className="text-xl md:text-2xl text-gray-400 font-medium mb-1">
+              Actively seeking opportunities as a
             </h3>
+            <div className="h-[40px] md:h-[48px] overflow-hidden relative w-full flex justify-center md:justify-start">
+              <AnimatePresence mode="popLayout">
+                <motion.h3 
+                  key={currentRoleIndex}
+                  initial={{ y: 40, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -40, opacity: 0 }}
+                  transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
+                  className="text-2xl md:text-3xl text-portfolio-accent font-bold absolute"
+                >
+                  {roles[currentRoleIndex]}
+                </motion.h3>
+              </AnimatePresence>
+            </div>
           </motion.div>
 
         <motion.p 
@@ -54,7 +79,7 @@ const Hero: React.FC = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          Passionate about Cloud Computing, Infrastructure Automation, CI/CD Pipelines, and Kubernetes. I enjoy building scalable cloud solutions and continuously improving my DevOps skills through hands-on projects.
+          Architecting robust cloud environments, automating complex infrastructure, and orchestrating scalable CI/CD pipelines. I specialize in transforming monolithic systems into modern, containerized microservices utilizing the latest Cloud and DevOps technologies.
         </motion.p>
 
         <motion.div 
@@ -101,13 +126,13 @@ const Hero: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.7 }}
         >
-          <a href="#resume" className="flex items-center gap-2 bg-portfolio-accent hover:bg-portfolio-accent-hover text-portfolio-bg font-bold py-3 px-6 rounded-lg transition-colors">
+          <a href="/Atul_Wale_Cloud_DevOps_Resume.pdf" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-portfolio-accent hover:bg-portfolio-accent-hover text-portfolio-bg font-bold py-3 px-6 rounded-lg transition-colors">
             <FaFileAlt /> Resume
           </a>
           <a href="https://github.com/atulwale18" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-portfolio-card hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-colors border border-gray-700">
             <FaGithub /> GitHub
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-portfolio-card hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-colors border border-gray-700">
+          <a href="https://linkedin.com/in/atulwale18" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-portfolio-card hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-colors border border-gray-700">
             <FaLinkedin /> LinkedIn
           </a>
           <a href="#contact" className="flex items-center gap-2 bg-portfolio-card hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-colors border border-gray-700">
